@@ -2,7 +2,7 @@
 topic: editing-in-preview
 title: Editing directly in the preview
 summary: Clicking things in the preview to edit text, links, images, style and blocks; Browse vs Edit; undo; and every "why can't I edit/delete/restyle this?" reason.
-reviewed: 771d29d
+reviewed: fdcb469
 sources:
   - packages/astro-dev-edit/src/client-bridge.ts
   - packages/astro-dev-edit/src/ast-classifier.ts
@@ -15,6 +15,7 @@ sources:
   - packages/astro-dev-edit/src/integration.ts
   - packages/workspace-runner/src/routes/editor.ts
   - packages/web/src/components/PreviewToolbar.tsx
+  - packages/web/src/components/SplitViewPane.tsx
   - packages/web/src/hooks/usePreviewBridge.ts
   - packages/web/src/pages/EditorPage.tsx
 ---
@@ -39,6 +40,14 @@ The preview always starts in Browse. On desktop, press **E** to switch to Edit a
 - **Browse & Ask** conversations (desktop): clicking **Edit** (tooltip **Start an edit to switch to Edit mode**) opens the start-an-edit prompt with the note **Start an edit to edit text directly on the page.** Once the edit is started, the preview switches to Edit.
 - *View-only drafts*: the switch is not shown and the preview stays in Browse.
 - **Phone**: the switch appears in the top bar only on drafts you can edit.
+
+## Split view
+
+On a computer, the split-view button at the right of the bar above the preview (two columns; tooltip **Split view: show two pages side by side**) shows a second preview beside the main one, so you can look at two pages at once — for example the page you are changing and the page that links to it. Click it again, or the ✕ on the second preview (tooltip **Turn off split view**), to go back to one.
+
+The second preview is for looking only. It always behaves like **Browse**: clicking links walks around the site, and nothing can be selected or edited there. The main preview keeps every tool, including **Edit** mode. Opening split view puts the second preview on a page different from the one the main preview is showing when the site has one; after that each side remembers its own page. On the second preview, click its page name (tooltip **… — click to switch pages**) to pick any page from the list, or **Reload this page** to refresh it. The page you are viewing in the main preview is what chat messages and **Ask Halley** refer to; looking around in the second preview does not change that, and Halley is not told what you open there.
+
+The second preview follows the same draft, so changes appear on both sides as Halley works. With **Desktop view** chosen each side takes half the width; **Tablet view** and **Mobile view** give each side its simulated device width instead. There is no split view on a phone.
 
 ## Selecting something
 

@@ -36,7 +36,7 @@ export interface UsePreviewBridgeOptions {
  * plain link click inside a same-origin frame) pushes onto the tab's joint history, which made Back
  * step through preview pages and then leave the app; the editor mirrors the page into its own URL.
  */
-function replaceFrameLocation(frame: HTMLIFrameElement, url: string): void {
+export function replaceFrameLocation(frame: HTMLIFrameElement, url: string): void {
   try {
     const win = frame.contentWindow;
     if (win) {
@@ -49,7 +49,7 @@ function replaceFrameLocation(frame: HTMLIFrameElement, url: string): void {
   frame.src = url;
 }
 
-function previewPath(session: EditorSessionDto, route: string): string {
+export function previewPath(session: EditorSessionDto, route: string): string {
   const baseSuffix = session.astroBase === '/' ? '' : session.astroBase.replace(/\/$/, '');
   const clean = route.startsWith('/') ? route : `/${route}`;
   return `/p/${session.id}${baseSuffix}${clean}`;
@@ -69,7 +69,7 @@ function measureSafeAreaBottom(): number {
   return Number.isFinite(px) && px > 0 ? Math.round(px) : 0;
 }
 
-const TRANSIENT_PREVIEW_ERROR_RE =
+export const TRANSIENT_PREVIEW_ERROR_RE =
   /transport was disconnected|Preview upstream temporarily unavailable|502 Bad Gateway|503 Service Temporarily Unavailable|504 Gateway Time-out/i;
 
 /**

@@ -2,6 +2,7 @@ import type { PageVisibility, PreviewMode, SiteRouteEntryDto } from '@halley/sha
 import { entryVisibility, VISIBILITY_LABEL } from '../lib/pageVisibility.js';
 import {
   Check,
+  Columns2,
   Eye,
   EyeOff,
   FilePlus,
@@ -28,6 +29,9 @@ interface PreviewToolbarProps {
   onRequireEdit?: (contextHint: string, afterPromote?: 'edit-mode' | 'new-page') => void;
   mode: PreviewMode;
   viewport: PreviewViewport;
+  /** Split view: a second preview pane beside the main one, on its own page. */
+  splitView?: boolean;
+  onToggleSplitView?: () => void;
   showPageSwitcher: boolean;
   onShowPageSwitcherChange: (open: boolean) => void;
   onRefreshRoutes: () => Promise<void>;
@@ -49,6 +53,8 @@ export function PreviewToolbar({
   onRequireEdit,
   mode,
   viewport,
+  splitView = false,
+  onToggleSplitView,
   showPageSwitcher,
   onShowPageSwitcherChange,
   onRefreshRoutes,
@@ -437,6 +443,26 @@ export function PreviewToolbar({
                 <span>Edit</span>
               </button>
             </div>
+            <span aria-hidden="true" className="h-4 w-px shrink-0 bg-[#E2DFDA]" />
+          </>
+        )}
+
+        {onToggleSplitView && (
+          <>
+            <button
+              type="button"
+              onClick={onToggleSplitView}
+              aria-pressed={splitView}
+              aria-label="Split view"
+              title={splitView ? 'Turn off split view' : 'Split view: show two pages side by side'}
+              className={`inline-flex h-7 w-7 items-center justify-center rounded-[7px] transition ${
+                splitView
+                  ? 'bg-[#E8E4DE] text-stone-900'
+                  : 'text-stone-400 hover:bg-stone-200/50 hover:text-stone-700'
+              }`}
+            >
+              <Columns2 className="h-3.5 w-3.5" />
+            </button>
             <span aria-hidden="true" className="h-4 w-px shrink-0 bg-[#E2DFDA]" />
           </>
         )}
