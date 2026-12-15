@@ -13,4 +13,11 @@ export default defineConfig({
       { find: /^@halley\/astro-dev-edit$/, replacement: src('astro-dev-edit/src/index.ts') },
     ],
   },
+  test: {
+    // Many tests here compile Astro fixtures or boot a live `astro dev` server and take seconds
+    // each; with the 5s default they fail whenever the monorepo runs every package's tests at
+    // the same time on one machine (the developer package keeps the same headroom).
+    testTimeout: 60_000,
+    hookTimeout: 60_000,
+  },
 });

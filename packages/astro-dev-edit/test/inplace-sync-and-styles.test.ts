@@ -422,7 +422,7 @@ const entry = await getEntry('sermons', Astro.params.slug!);
     } finally {
       await devServer.stop();
     }
-  }, 20_000);
+  }, 60_000);
 
   it('client-bridge script parses cleanly as JS and includes multi-instance, sourceMap clone, /__editor/styles, and inspect-cache/prefetch support', () => {
     const script = buildClientBridgeScript('/p/sess-1/thecrossing.website');
