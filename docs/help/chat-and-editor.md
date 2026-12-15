@@ -2,9 +2,10 @@
 topic: chat-and-editor
 title: The editor screen and chatting with Halley
 summary: Editor layout, top-bar buttons, attachments and Google links, queueing or stopping Halley, undo, Browse & Ask, renaming, loading and budget messages.
-reviewed: 771d29d
+reviewed: fdcb469
 sources:
   - packages/web/src/pages/EditorPage.tsx
+  - packages/web/src/components/PreviewToolbar.tsx
   - packages/web/src/components/DesktopComposer.tsx
   - packages/web/src/components/MobileChatCard.tsx
   - packages/web/src/components/GoogleResourceChips.tsx
@@ -46,7 +47,7 @@ Right side, in a draft you can edit:
 
 Otherwise: a Browse & Ask chat shows **Start editing**; a published edit shows **What changed**, **Continue editing**, **Undo publication** and sometimes **Schedule follow-up**; someone else's draft shows **Duplicate into my edit** and, if you are allowed, **Take over**.
 
-The bar above the preview holds **Page** (new page), page visibility, the page switcher, **Rename URL**, **Reload preview**, the **Browse** / **Edit** switch and the **Desktop view** / **Tablet view** / **Mobile view** buttons.
+The bar above the preview holds **Page** (new page), page visibility, the page switcher, **Rename URL**, **Reload preview**, the **Browse** / **Edit** switch, the split-view button (tooltip **Split view: show two pages side by side**; see the `editing-in-preview` help topic) and the **Desktop view** / **Tablet view** / **Mobile view** buttons.
 
 ## Writing a message
 

@@ -94,6 +94,7 @@ import { PublishModal } from '../components/PublishModal.js';
 import { RequestChangesModal } from '../components/RequestChangesModal.js';
 import { PreviewMarkupOverlay } from '../components/PreviewMarkupOverlay.js';
 import { PreviewVerifyingOverlay } from '../components/PreviewVerifyingOverlay.js';
+import { SplitViewPane } from '../components/SplitViewPane.js';
 import {
   PreviewCaptureSession,
   supportsDesktopTabCapture,
@@ -247,6 +248,9 @@ export function EditorPage({
       : 'desktop',
   );
   const [showPageSwitcher, setShowPageSwitcher] = useState(false);
+  // Split view: a second preview pane on its own page (desktop; see SplitViewPane)
+  const [splitView, setSplitView] = useState(false);
+  const [splitRoute, setSplitRoute] = useState(urlPage);
   const [routeQuery, setRouteQuery] = useState('');
   const [showNewPageModal, setShowNewPageModal] = useState(false);
   const [newPageInitialTitle, setNewPageInitialTitle] = useState('');
@@ -499,6 +503,22 @@ export function EditorPage({
       return;
     }
     navigateBridge(clean);
+  };
+
+  // Split view: show a second preview pane beside the main one, on a page of its own. Opening it
+  // lands the pane on the first page that differs from the one the main preview is on (or keeps
+  // the page it last showed, if that is still a different one).
+  const toggleSplitView = () => {
+    if (splitView) {
+      setSplitView(false);
+      return;
+    }
+    setSplitRoute((prev) => {
+      if (!samePreviewPage(prev, currentRouteRef.current)) return prev;
+      const firstOther = siteRoutes.find((r) => !samePreviewPage(r.route, currentRouteRef.current))?.route;
+      return firstOther ?? currentRouteRef.current;
+    });
+    setSplitView(true);
   };
 
   // The URL's page changed (an app navigation, or Back/Forward): make the preview show it.
@@ -3193,6 +3213,8 @@ export function EditorPage({
               }
               mode={mode}
               viewport={viewport}
+              splitView={splitView}
+              onToggleSplitView={toggleSplitView}
               showPageSwitcher={showPageSwitcher}
               onShowPageSwitcherChange={setShowPageSwitcher}
               onRefreshRoutes={async () => {
@@ -3220,9 +3242,10 @@ export function EditorPage({
           </div>
 
           <div className="flex flex-1 items-center justify-center overflow-auto p-0 sm:p-4">
+            <div className="flex h-full w-full items-stretch justify-center gap-0 sm:gap-4">
             <div
               ref={previewFrameRef}
-              className={`relative h-full overflow-hidden bg-white transition-all duration-200 sm:rounded-xl sm:border sm:shadow-sm ${
+              className={`relative h-full shrink-0 overflow-hidden bg-white transition-all duration-200 sm:rounded-xl sm:border sm:shadow-sm ${
                 !isMobile && session.canEdit && mode === 'edit'
                   ? 'sm:border-amber-600 sm:ring-[1.5px] sm:ring-amber-600/80'
                   : 'sm:border-[#E7E5E4]'
@@ -3234,7 +3257,9 @@ export function EditorPage({
                     ? '390px'
                     : viewport === 'tablet'
                       ? '768px'
-                      : '100%',
+                      : splitView
+                        ? 'calc(50% - 8px)'
+                        : '100%',
               }}
             >
               {!session.revertPending && (
@@ -3265,6 +3290,18 @@ export function EditorPage({
               {(isPreviewPaused || session.revertPending) && (
                 <PreviewVerifyingOverlay reason={previewPaused.reason || (session.revertPending ? 'Applying undo…' : undefined)} />
               )}
+            </div>
+
+            {splitView && !isMobile && (
+              <SplitViewPane
+                session={session}
+                siteRoutes={siteRoutes}
+                route={splitRoute}
+                onRouteChange={setSplitRoute}
+                onClose={() => setSplitView(false)}
+                viewport={viewport}
+              />
+            )}
             </div>
           </div>
         </main>

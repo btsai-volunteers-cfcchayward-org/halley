@@ -38,6 +38,8 @@ function Harness(
       canEdit={props.canEdit ?? true}
       mode={props.mode ?? 'browse'}
       viewport={props.viewport ?? 'desktop'}
+      splitView={props.splitView ?? false}
+      onToggleSplitView={props.onToggleSplitView ?? vi.fn()}
       showPageSwitcher={open}
       onShowPageSwitcherChange={setOpen}
       onRefreshRoutes={props.onRefreshRoutes ?? vi.fn().mockResolvedValue(undefined)}
@@ -157,6 +159,29 @@ describe('PreviewToolbar', () => {
 
     expect(event.defaultPrevented).toBe(true);
     expect(screen.queryByPlaceholderText('Filter pages…')).toBeNull();
+  });
+
+  it('toggles split view from the toolbar', () => {
+    const onToggleSplitView = vi.fn();
+    const { rerender } = render(
+      <Harness currentRoute="/get-connected/discipleship" onToggleSplitView={onToggleSplitView} />,
+    );
+
+    const splitBtn = screen.getByRole('button', { name: 'Split view' });
+    expect(splitBtn.getAttribute('aria-pressed')).toBe('false');
+    expect(splitBtn.getAttribute('title')).toBe('Split view: show two pages side by side');
+    fireEvent.click(splitBtn);
+    expect(onToggleSplitView).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <Harness
+        currentRoute="/get-connected/discipleship"
+        splitView
+        onToggleSplitView={onToggleSplitView}
+      />,
+    );
+    expect(splitBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(splitBtn.getAttribute('title')).toBe('Turn off split view');
   });
 
   it('switches Browse/Edit mode and viewport, and hides edit-only controls in read-only sessions', () => {

@@ -2,12 +2,13 @@
 topic: pages
 title: Creating pages and page visibility
 summary: How to add a new page, what each New Page option means, Public/Unlisted/Hidden visibility, renaming a page URL, switching pages, and page errors.
-reviewed: 771d29d
+reviewed: fdcb469
 sources:
   - packages/web/src/components/NewPageModal.tsx
   - packages/web/src/components/NewPageCard.tsx
   - packages/web/src/components/PageToolbarControls.tsx
   - packages/web/src/components/PreviewToolbar.tsx
+  - packages/web/src/components/SplitViewPane.tsx
   - packages/web/src/lib/pageVisibility.ts
   - packages/web/src/pages/EditorPage.tsx
   - packages/workspace-runner/src/pages.ts
@@ -127,8 +128,12 @@ Messages: **Enter a URL slug.**, **Enter a different path than the current URL.*
 - In **Browse** mode (toggle on the right of the preview bar; tooltip **Browse site links (Esc)**) clicking links inside the preview follows them like a normal website. In **Edit** mode the website's own menu and links do not take you anywhere, because a click selects the thing instead; switch to **Browse** first.
 - Page links in Halley's replies and on new-page cards open that page in the preview.
 - **Reload preview** (circular arrow) refreshes the page; **Desktop view**, **Tablet view** and **Mobile view** at the far right change the preview width.
+- **Split view** (computer only): the two-columns button beside those (tooltip **Split view: show two pages side by side**) shows a second preview next to the first, each on its own page. Click the second preview's page name to pick its page, or ✕ (tooltip **Turn off split view**) to close it. See the `editing-in-preview` help topic for how it behaves.
 
 ## Common questions
+
+**Can I look at two pages at the same time?**
+Yes, on a computer. Press the split-view button at the right of the bar above the preview (**Split view: show two pages side by side**); the second preview that opens has its own page list.
 
 **Are two versions of a page (for example English and Chinese) linked?**
 No. Each page is separate; changing, reordering or renaming one does nothing to the other. Ask Halley to make the same change on both.
